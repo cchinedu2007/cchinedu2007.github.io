@@ -1,46 +1,202 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Chinedu Obikwelu | Classical Piano</title>
+  <meta name="description" content="Chinedu Obikwelu on studying piano, playing chamber music and writing code at The Ohio State University.">
+  <style>
+    /* This page has its own styles, so experimenting here won't change other pages. */
+    :root {
+      color-scheme: dark;
+      --paper: #fff3e1;
+      --body: #d7cfca;
+      --accent: #ff8075;
+      --rule: #ffffff29;
+      --serif: Georgia, "Times New Roman", serif;
+    }
 
-    <title>About Me</title>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #100e0f;
+      color: var(--body);
+      font: 1.075rem/1.75 "Segoe UI", Arial, sans-serif;
+    }
+    h1, h2, p, figure, blockquote { margin: 0; }
+    h1, h2 { color: var(--paper); font-family: var(--serif); font-weight: 400; }
+    a { color: inherit; text-underline-offset: .3em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    ::selection { background: #9f2734; color: white; }
+    .wrap { width: min(88%, 1140px); margin-inline: auto; }
 
-    <link rel="stylesheet" href="style.css">
+    /* Navigation */
+    header { background: #0c0a0b; border-bottom: 1px solid var(--rule); }
+    .bar, .brand, nav, footer { display: flex; align-items: center; }
+    .bar, footer { justify-content: space-between; padding-block: 1.4rem; }
+    .brand { gap: .65rem; color: var(--paper); font: bold 1.65rem var(--serif); }
+    .brand svg { color: var(--accent); }
+    .brand, nav a { text-decoration: none; }
+    nav { gap: clamp(1rem, 3vw, 2.8rem); font-size: .95rem; }
+    nav [aria-current] { color: var(--accent); border-bottom: 1px solid; }
+
+    /* The portrait and the introduction sit side by side on wide screens. */
+    .intro {
+      background: radial-gradient(ellipse at 86% 36%, #521721, transparent 53%),
+                  linear-gradient(115deg, #100e0f 30%, #200f13);
+      border-bottom: 1px solid var(--rule);
+    }
+    .spread {
+      display: grid;
+      grid-template-columns: 1.36fr 1fr;
+      gap: 8%;
+      align-items: center;
+      padding-block: clamp(3rem, 6vw, 5.8rem);
+    }
+    .label {
+      color: var(--accent);
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      font-size: .76rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .label::before { content: ""; width: 2.6rem; border-top: 1px solid; }
+    h1 {
+      font-size: clamp(4.4rem, 8.3vw, 7.3rem);
+      letter-spacing: -.055em;
+      line-height: .94;
+      margin: 1.4rem 0 1.8rem;
+    }
+    h1 em { display: block; color: var(--accent); }
+    .bio p { max-width: 54ch; }
+    .bio p + p { margin-top: 1rem; }
+    .photo {
+      width: 90%;
+      max-width: 385px;
+      margin-inline: auto;
+      transform: rotate(2deg);
+      position: relative;
+      isolation: isolate;
+    }
+    .photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #941e30;
+      transform: rotate(-6deg);
+      box-shadow: 0 18px 46px #0006;
+      z-index: -1;
+    }
+    .photo img { display: block; width: 100%; height: auto; box-shadow: 0 6px 24px #18060955; }
+    figcaption { margin-top: 2rem; font: italic 1.1rem var(--serif); text-align: center; color: var(--paper); }
+
+    /* Each chapter has a heading in the margin and a shorter reading column. */
+    .chapter {
+      display: grid;
+      grid-template-columns: 1fr 1.7fr;
+      gap: 6%;
+      border-bottom: 1px solid var(--rule);
+      padding-block: clamp(2.75rem, 5vw, 4.8rem);
+    }
+    h2 { font-size: clamp(2rem, 3.2vw, 3rem); letter-spacing: -.035em; line-height: 1.06; }
+    h2 span { display: block; color: var(--accent); font-size: 1.25rem; font-style: italic; margin-bottom: .9rem; }
+    .chapter p + p { margin-top: 1rem; }
+    .chapter a, footer a { color: var(--accent); }
+    .chapter a:hover, footer a:hover { color: var(--paper); }
+    blockquote {
+      margin-top: 1.7rem;
+      border-left: 2px solid #bb414b;
+      padding-left: 1.4rem;
+      font: italic clamp(1.3rem, 2vw, 1.65rem)/1.45 var(--serif);
+      color: var(--paper);
+    }
+    footer { gap: 1rem; font-size: .9rem; padding-block: 2rem; }
+
+    /* Stack the content and keep all four links visible on phones. */
+    @media (max-width: 800px) {
+      .bar { flex-direction: column; gap: 1rem; padding-block: 1rem; }
+      nav { width: min(100%, 25rem); justify-content: space-between; gap: .4rem; font-size: .86rem; flex-wrap: wrap; }
+      .spread, .chapter { grid-template-columns: 1fr; gap: 1.45rem; }
+      .spread { gap: 3rem; }
+      .intro { background: radial-gradient(ellipse at 100% 75%, #541522, transparent 66%); }
+      .photo { width: 83%; max-width: 330px; }
+      h1 { font-size: clamp(3.2rem, 15vw, 5.6rem); }
+      .bio p { max-width: none; }
+      body { font-size: 1rem; }
+      h2 span { display: inline; margin-right: .7rem; }
+    }
+  </style>
 </head>
-<body>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="abli.html">
+        <svg width="31" height="29" viewBox="0 0 31 29" fill="currentColor" aria-hidden="true">
+          <path d="M0 2h5v15h2v10H0zM8 17h2V2h3v15h2v10H8zM16 17h2V2h5v25h-7zM24 2h7v25h-7z"/>
+        </svg>
+        Chinedu
+      </a>
+      <nav aria-label="Main">
+        <a href="abli.html">Home</a>
+        <a href="repertoire.html">Repertoire</a>
+        <a href="performances.html">Performances</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+    </div>
+  </header>
 
-    <nav>
-        <h1>Chinedu</h1>
-
-        <div>
-            <a href="abli.html">Home</a>
-            <a href="repertoire.html">Repertoire</a>
-            <a href="performances.html">Performances</a>
-            <a href="about.html">About</a>
+  <main id="about">
+    <section class="intro" aria-labelledby="name">
+      <div class="wrap spread">
+        <div class="bio">
+          <div class="label">About the pianist</div>
+          <h1 id="name">Chinedu <em>Obikwelu</em></h1>
+          <p>At just 19 years old, Chinedu has a substantial repertoire and is known for his expressive performances. This website was originally started for an internship project (lol), but since then it has become a personal project about his musical journey.</p>
+          <p>Chinedu started piano at 11 and studied until he was 13. Since then, he's learned a remarkable amount of repertoire and has performed in many recitals and venues, including The Ohio State University, where he is currently studying.</p>
         </div>
-    </nav>
-    <section id = "about">
-    <p>At just 19 years old, Chinedu has a substantial repertoire and is known for his expressive performances. This website was originally started for an internship project
-        (lol), but since then it has become a personal project about his musical journey. Chinedu started piano at 11 and studied until he was 13. Since then, he's learned a remarkable amount
-        of repertoire and has performed in many recitals and venues, including the Ohio State University, where he is currently studying.
-        
-    </p>
-    <p>
-        Currently, he's working on Brahms Trio No. 1, the transcendental etude by Liszt "Vision", the structurally intense Mozart Sonata in D Major, K.284, and the cornerstone of a sonata, "Waldstein". Recently, he's gotten a piano professor, Bolai Cao, to assist him in his technique. "Professor Cao has been a great source of inspiration for me.
-        Every time I have a problem, he solves it within seconds and he's super inspirational. He's also extremely funny!"
-    </p>
+        <figure>
+          <div class="photo">
+            <img src="chambermusic2.jpg" width="639" height="845" alt="Two snapshots of Chinedu and his piano trio, performing together and posing after the concert.">
+          </div>
+          <figcaption>Chamber music, spring 2026</figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <p>I want to put his link in this section, everyone should check him out! <a href="https://music.osu.edu/people/cao.1863" target="_blank">Bolai Cao</a></p>
-    <img src="chambermusic2.jpg" alt="Chinedu with his friends in chamber music">
-    <p>The first time that I ever did chamber music was Spring of 2026. There, I met my wonderful chamber music partners who have greatly influenced my musical growth. Last performance, we 
-        performed Dvorak's Dumky Trio in E Minor, and I still listen to recordings because I want to be reminded about the amount of joy it brought me and my partners. I hope to continue to perform with these players every single day.
-    </p>
+    <div class="wrap">
+      <section class="chapter">
+        <h2><span>I.</span>At the piano</h2>
+        <div>
+          <p>Currently, he's working on Brahms’ Trio No. 1, the transcendental étude by Liszt <em>Vision</em>, the structurally intense Mozart Sonata in D Major, K. 284, and the cornerstone of a sonata, Beethoven’s <em>Waldstein</em>.</p>
+          <p>Recently, he's been working with <a href="https://music.osu.edu/people/cao.1863" target="_blank" rel="noopener">Professor Bolai Cao</a> on his technique.</p>
+          <blockquote>“Professor Cao has been a great source of inspiration for me. Every time I have a problem, he solves it within seconds and he's super inspirational. He's also extremely funny!”</blockquote>
+        </div>
+      </section>
 
-    <h2>Why Computer Science?</h2>
-    <p>I remember making my first mini program at 9 years old. I was still using W3Schools, so I wasn't very experienced, however I always liked the idea of coding things and getting an output from it.
-        On roblox, I had always made my own games using the programming language Lua. Currently, I'm studying Computer Science at the Ohio State University, and within it, I'm learning
-        all about Java and it's components, including XHTML and XML component libraries. At some point I want to learn about AI and it's basic foundations. 
-    </p>
-    
+      <section class="chapter">
+        <h2><span>II.</span>Chamber music</h2>
+        <div>
+          <p>The first time that I ever did chamber music was spring of 2026. There, I met my wonderful chamber music partners who have greatly influenced my musical growth.</p>
+          <p>At our last performance, we played Dvořák’s <em>Dumky Trio</em> in E minor, and I still listen to recordings because I want to be reminded about the amount of joy it brought me and my partners. I hope to continue to perform with these players every single day.</p>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <h2><span>III.</span>Why Computer Science?</h2>
+        <div>
+          <p>I remember making my first mini program at 9 years old. I was still using W3Schools, so I wasn't very experienced, but I always liked the idea of coding things and getting an output from them. On Roblox, I made my own games using the programming language Lua.</p>
+          <p>Currently, I'm studying Computer Science at The Ohio State University, where I'm learning about Java, XHTML and XML component libraries. At some point I want to learn about AI and its foundations.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="repertoire.html">Explore my repertoire →</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
+</html>
