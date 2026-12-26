@@ -1,0 +1,279 @@
+/* 1. Both new pages load this file. A property on :root reaches both
+   pages because the browser reads this sheet for each document. */
+:root {
+  color-scheme: dark;
+  --ink: #100e0f;
+  --paper: #fff3e1;
+  --body: #d7cfca;
+  --accent: #ff8075;
+  --rule: #ffffff29;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--body);
+  font: 1.075rem/1.65 "Segoe UI", Arial, sans-serif;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { color: var(--paper); font-family: var(--serif); font-weight: 400; }
+a { color: inherit; text-underline-offset: .3em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+::selection { background: #9f2734; color: white; }
+
+/* On a 1000px screen, 88% makes this 880px. The cap keeps wide monitors readable. */
+.wrap { width: min(88%, 1140px); margin-inline: auto; }
+
+/* 2. Flexbox distributes the space between the brand and the navigation.
+   Only the current page link has the aria-current attribute. */
+header { background: #0c0a0b; border-bottom: 1px solid var(--rule); }
+.bar, .brand, nav, footer { display: flex; align-items: center; }
+.bar, footer { justify-content: space-between; padding-block: 1.4rem; }
+.brand { gap: .65rem; color: var(--paper); font: bold 1.65rem var(--serif); }
+.brand svg { color: var(--accent); }
+.brand, nav a { text-decoration: none; }
+nav { gap: clamp(1rem, 3vw, 2.8rem); font-size: .95rem; line-height: 1.75; }
+nav [aria-current] { color: var(--accent); border-bottom: 1px solid; }
+.label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: .76rem;
+  letter-spacing: .19em;
+  font-weight: 600;
+}
+.label::before { content: ""; width: 2.6rem; border-top: 1px solid; }
+
+/* 3. HOME. The hero is a local stacking context. Front to back:
+   the name, a dark gradient, the original auditorium photo, the base color. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #190e11;
+  display: grid;
+  align-items: center;
+  min-height: clamp(35rem, 76svh, 54rem);
+  border-bottom: 1px solid var(--rule);
+}
+.hero img {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 65%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #100d0f, #1b0f13 35%, #210f14db 44%, #200c1326 70%),
+    linear-gradient(0deg, #110b11ab, transparent 40%, #3a0d1c26);
+}
+.hero .wrap { padding-block: clamp(3.2rem, 6vw, 6.4rem); }
+.hero h1 {
+  /* Minimum, preferred size based on viewport width, maximum. */
+  font-size: clamp(5rem, 9.6vw, 9rem);
+  letter-spacing: -.055em;
+  line-height: .92;
+  margin: 1.55rem 0 1.8rem;
+}
+.hero h1 em { display: block; color: var(--accent); }
+.study { color: var(--paper); font-size: clamp(1rem, 1.4vw, 1.18rem); }
+.actions { display: flex; align-items: center; gap: 1.5rem 2rem; flex-wrap: wrap; margin-top: 2.3rem; font-size: .98rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: .83rem 1.25rem;
+  background: var(--accent);
+  color: #211014;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: .25rem;
+}
+.button:hover { background: var(--paper); color: var(--ink); }
+.actions .quiet { color: var(--paper); text-decoration-color: var(--accent); }
+.actions .quiet:hover { color: var(--accent); }
+
+/* The highlighted series links directly to March on the Performances page. */
+.spotlight {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3.5vw;
+  padding-block: 2.5rem;
+  color: var(--paper);
+  text-decoration: none;
+}
+.spotlight .when { padding-right: 3.5vw; border-right: 1px solid var(--rule); }
+.when span { display: block; color: var(--accent); font-size: .72rem; text-transform: uppercase; letter-spacing: .17em; }
+.when time { font: 1.95rem/1.3 var(--serif); }
+.spotlight strong { display: block; font: 1.65rem/1.24 var(--serif); }
+.spotlight small { color: var(--body); font-size: .94rem; }
+.more { font-size: .95rem; color: var(--accent); }
+.spotlight:hover .more { text-decoration: underline; }
+
+/* 4. REPERTOIRE. The decorative keyboard stays behind the heading. */
+.mast {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 83% 28%, #822035, #35121e 49%, #150e11 85%);
+  border-bottom: 1px solid var(--rule);
+}
+.mast .wrap { padding-block: clamp(3.5rem, 5.6vw, 5.7rem); }
+.mast h1 { font-size: clamp(4.6rem, 7.4vw, 7.2rem); line-height: 1; letter-spacing: -.055em; margin: 1rem 0 1.25rem; }
+.mast p:last-child { max-width: 48ch; font-size: 1.03rem; }
+.keyboard {
+  position: absolute;
+  width: 70%;
+  height: auto;
+  right: -14%;
+  top: 48%;
+  transform: translateY(-50%) rotate(-28deg);
+  z-index: -2;
+}
+.mast::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #130e11 4%, #251018 38%, #41101edb 50%, transparent 76%),
+              linear-gradient(0deg, #100e0f70, transparent 65%);
+}
+
+/* Narrow left column for the index, remaining space for the music.
+   align-items: start keeps the index from stretching to the full list height. */
+.catalog {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 6%;
+  align-items: start;
+  padding-block: 3.25rem;
+}
+.directory { position: sticky; top: 2.2rem; }
+.directory h2 {
+  font: 600 .75rem/1.6 "Segoe UI", Arial, sans-serif;
+  color: var(--accent);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  margin-bottom: .85rem;
+}
+.directory ul { list-style: none; padding: 0; }
+.directory a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  padding-block: .47rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: .99rem;
+}
+.directory a::after { content: "→"; transform: rotate(45deg); color: var(--accent); }
+.composer { scroll-margin-top: 2.1rem; }
+.composer + .composer { margin-top: 2.8rem; }
+.composer h2 {
+  font-size: clamp(2.1rem, 3.2vw, 3rem);
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  margin-bottom: 1.2rem;
+}
+.composer h2 em { color: var(--accent); }
+.composer:target h2 { text-decoration: underline; text-decoration-color: #ff807575; text-decoration-thickness: 1px; text-underline-offset: .17em; }
+
+/* 5. The browser opens and closes details. CSS draws the plus and minus.
+   The summary remains a real, keyboard-accessible control. */
+details { border-top: 1px solid var(--rule); }
+details:last-child { border-bottom: 1px solid var(--rule); }
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .85rem;
+  padding: 1.25rem .25rem 1.25rem 0;
+  font: 1.39rem/1.36 var(--serif);
+  color: var(--paper);
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 1.5rem/1 "Segoe UI", sans-serif; color: var(--accent); }
+details[open] summary::after { content: "−"; }
+details[open] summary, summary:hover { color: var(--accent); }
+.history { list-style: none; padding: 0 0 1.25rem; }
+.history li {
+  display: grid;
+  grid-template-columns: 7.4rem 1fr auto;
+  gap: .3rem 1rem;
+  align-items: baseline;
+  border-left: 2px solid #bc4354;
+  padding: .6rem 1rem;
+  background: #24161b;
+  font-size: .92rem;
+}
+.history li + li { margin-top: 2px; }
+.history time { color: var(--paper); }
+.history small { font-size: .87rem; color: #edbfb9; }
+footer { border-top: 1px solid var(--rule); font-size: .94rem; color: var(--accent); gap: 1rem; padding-block: 2rem; }
+footer a:hover { color: var(--paper); }
+
+/* 6. Adapt wide layouts in stages as the screen gets narrower. */
+@media (max-width: 950px) {
+  .catalog { grid-template-columns: 10rem minmax(0, 1fr); gap: 5%; }
+  .history li { grid-template-columns: 1fr 1.2fr; }
+  .history small { grid-column: 1 / -1; }
+  .mast p:last-child { max-width: 38ch; }
+}
+@media (max-width: 800px) {
+  .bar { flex-direction: column; gap: 1rem; padding-block: 1rem; }
+  nav { width: min(100%, 25rem); justify-content: space-between; gap: .4rem; font-size: .86rem; flex-wrap: wrap; }
+  .catalog { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 2rem; }
+  .directory { position: static; }
+  .directory ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; }
+  .keyboard { right: -21%; width: 83%; }
+  .mast::before { background: linear-gradient(90deg, #170e12 8%, #32121df7 46%, #43121b66); }
+  .spotlight { grid-template-columns: auto 1fr; gap: .85rem 1.4rem; }
+  .spotlight .more { grid-column: 2; }
+  .spotlight .when { padding-right: 1.4rem; }
+  .hero img { width: 75%; }
+  .hero::before { background: linear-gradient(90deg, #170e12 25%, #23111ac7 48%, #170e1220); }
+}
+@media (max-width: 620px) {
+  .hero { align-items: end; min-height: 0; }
+  .hero .wrap { padding-block: 48vw 2.6rem; }
+  .hero img { width: 100%; height: 73vw; object-position: 50% 56%; }
+  .hero::before {
+    background: linear-gradient(0deg, #190e11, transparent 85%), linear-gradient(0deg, #190e11, transparent 35%);
+    height: 73vw;
+    inset: 0;
+  }
+  .hero h1 { font-size: 17vw; margin: 1rem 0 1.35rem; }
+  .study { line-height: 1.5; }
+  .actions { margin-top: 1.6rem; gap: 1.2rem; font-size: .9rem; }
+  .button { padding: .75rem 1rem; gap: .8rem; }
+  .spotlight { grid-template-columns: 1fr; gap: .9rem; padding-block: 1.85rem; }
+  .spotlight .when { display: flex; align-items: baseline; gap: .9rem; border: 0; padding: 0; }
+  .when time { font-size: 1.4rem; }
+  .spotlight .more { grid-column: 1; }
+  .mast .wrap { padding-block: 3rem 2rem; }
+  .mast .label { font-size: .67rem; letter-spacing: .14em; gap: .7rem; }
+  .mast .label::before { width: 1.6rem; }
+  .mast h1 { font-size: 14vw; }
+  .mast p:last-child { font-size: .95rem; max-width: 29ch; }
+  .keyboard { right: -48%; width: 127%; top: 32%; }
+  .mast::before { background: linear-gradient(78deg, #1c0f14 26%, #32121df2 55%, #43121b30); }
+  .directory a { font-size: .9rem; }
+  .composer + .composer { margin-top: 2.1rem; }
+  summary { font-size: 1.23rem; padding-block: 1rem; }
+  .history li { grid-template-columns: 1fr; gap: .12rem; }
+}
+@media (max-height: 480px) { .directory { position: static; } }

@@ -1,37 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Chinedu | Piano</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chinedu Obikwelu | Classical Pianist</title>
+  <meta name="description" content="Chinedu Obikwelu, a classical pianist studying at The Ohio State University. Explore repertoire, chamber music and performances.">
+  <!-- Home and Repertoire share one stylesheet. -->
+  <link rel="stylesheet" href="portfolio.css">
 </head>
-
-<body>
-
-    <nav>
-        <h1>Chinedu</h1>
-
-        <div>
-            <a href="abli.html">Home</a>
-            <a href="repertoire.html">Repertoire</a>
-            <a href="performances.html">Performances</a>
-            <a href="about.html">About</a>
-        </div>
-    </nav>
-
-    <main id="home">
-        <div class = "osuauditorium"></div>
-        <div class = "blurrybackground">
-        <h2>Chinedu</h2>
-        <p>Studying at The Ohio State University</p>
-        <a href="repertoire.html">Explore Repertoire</a>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <svg width="31" height="29" viewBox="0 0 31 29" fill="currentColor" aria-hidden="true">
+          <path d="M0 2h5v15h2v10H0zM8 17h2V2h3v15h2v10H8zM16 17h2V2h5v25h-7zM24 2h7v25h-7z"/>
+        </svg>
+        Chinedu
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="repertoire.html">Repertoire</a>
+        <a href="performances.html">Performances</a>
+        <a href="about.html">About</a>
+      </nav>
     </div>
+  </header>
 
-    </main>
+  <main>
+    <!-- The CSS layers a gradient over the photo and places the text above both. -->
+    <section class="hero" aria-labelledby="name">
+      <img src="websiteimages/auditorium.jpg" width="2160" height="2880" alt="">
+      <div class="wrap">
+        <p class="label">Classical pianist</p>
+        <h1 id="name">Chinedu <em>Obikwelu</em></h1>
+        <p class="study">Studying at The Ohio State University</p>
+        <div class="actions">
+          <a class="button" href="repertoire.html">Explore repertoire <span aria-hidden="true">→</span></a>
+          <a class="quiet" href="about.html">About me</a>
+        </div>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Featured dates are hand-picked. Update this link and text for a new program. -->
+    <a class="wrap spotlight" href="performances.html#march">
+      <span class="when">
+        <span>2027 season</span>
+        <time datetime="2027-03-26">March 26–28</time>
+      </span>
+      <span>
+        <strong>Beethoven’s <em>Waldstein</em></strong>
+        <small>Three recitals in Columbus, Ohio</small>
+      </span>
+      <span class="more">View performances <span aria-hidden="true">→</span></span>
+    </a>
+  </main>
 </body>
 </html>
