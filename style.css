@@ -1,0 +1,117 @@
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", Times, serif;
+    background-color: #000000; /* background color */
+    color: white;
+}
+
+nav {
+    background-color: #000000;
+    color: #B22222;
+    display: flex; /* flexbox makes it easier to align items in a row or column */
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    position: relative;
+    z-index: 2;
+}
+
+nav h1 {
+    margin: 0;
+}
+
+nav a {
+    color: #B22222;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    position: relative; /* a box can be positioned relative to its normal position */
+}
+
+main h2 {
+    font-size: 64px;
+    margin-bottom: 10px;
+}
+
+main p {
+    font-size: 22px;
+}
+
+main a {
+    margin-top: 20px;
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    padding: 12px 20px;
+}
+
+#repertoire{
+    padding: 12px 20px;
+    min-height: 100vh;
+    position: relative;
+    background-color: #000000;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td{
+    border: 2px solid white;
+    padding: 6px;
+    font-style: italic;
+}
+
+#performances {
+    backgroundcolor: #000000;
+}
+
+#performances h1 {
+    text-align: center;
+}
+
+#performances li {
+  list-style-type: none; 
+  padding: 0;            
+  margin: 0;             
+}
+
+#repertoire li {
+    list-style-type: none; 
+    padding: 0;            
+    margin: 0;             
+}
+#about {
+    background-color: #000000;
+    
+}
+.osuauditorium {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('websiteimages/auditorium.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(6px);
+}
+
+.blurrybackground {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
