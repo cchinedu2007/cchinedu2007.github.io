@@ -1,197 +1,666 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performances | Chinedu Obikwelu</title>
+  <meta name="description" content="Chinedu Obikwelu’s 2027 performance schedule for Columbus, Ohio and Maryland, with recital, chamber music and concerto programs.">
+  <style>
+    /* This page has its own styles, so experimenting here won't change other pages. */
+    :root {
+      color-scheme: dark;
+      --paper: #fff3e1;
+      --body: #d7cfca;
+      --accent: #ff8075;
+      --rule: #ffffff29;
+      --serif: Georgia, "Times New Roman", serif;
+    }
 
-    <title>Performances | Chinedu</title>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #100e0f;
+      color: var(--body);
+      font: 1.075rem/1.75 "Segoe UI", Arial, sans-serif;
+    }
+    h1, h2, p, figure, blockquote { margin: 0; }
+    h1, h2 { color: var(--paper); font-family: var(--serif); font-weight: 400; }
+    a { color: inherit; text-underline-offset: .3em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    ::selection { background: #9f2734; color: white; }
+    .wrap { width: min(88%, 1140px); margin-inline: auto; }
 
-    <link rel="stylesheet" href="style.css">
+    /* Navigation */
+    header { background: #0c0a0b; border-bottom: 1px solid var(--rule); }
+    .bar, .brand, nav, footer { display: flex; align-items: center; }
+    .bar, footer { justify-content: space-between; padding-block: 1.4rem; }
+    .brand { gap: .65rem; color: var(--paper); font: bold 1.65rem var(--serif); }
+    .brand svg { color: var(--accent); }
+    .brand, nav a { text-decoration: none; }
+    nav { gap: clamp(1rem, 3vw, 2.8rem); font-size: .95rem; }
+    nav [aria-current] { color: var(--accent); border-bottom: 1px solid; }
+
+    /* Two gradients shade the edges of your auditorium photo.
+       Adjust object-position to choose which part of the photo is visible. */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      background: radial-gradient(ellipse at 38% 80%, #4a121c, #160e12 67%);
+    }
+    .hero img {
+      position: absolute;
+      z-index: -2;
+      inset: 0 0 0 auto;
+      width: 59%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 59%;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #110e10 0%, #240f16 41%, #2d0f18e8 46%, #260c1480 56%, #150b1110 77%),
+        linear-gradient(0deg, #170d13a8, transparent 42%, #20081440);
+    }
+    .hero .wrap { padding-block: clamp(4rem, 6.1vw, 6.3rem); }
+    .season {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .19em;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .season::before { content: ""; width: 2.6rem; border-top: 1px solid; }
+    h1 {
+      margin: 1.15rem 0 1.7rem;
+      font-size: clamp(3rem, 7.4vw, 7.2rem);
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+
+    /* Each month link jumps to a section with the matching id. */
+    .months { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(.8rem, 1.58vw, 1.6rem); }
+    .months svg { color: var(--accent); width: 1.15rem; height: 1.15rem; }
+    .months a { font-size: .95rem; padding-block: .35rem; text-underline-offset: .38em; text-decoration-color: #fff3e159; }
+    .months a:hover { text-decoration-color: currentColor; }
+
+    /* A radio group lets the visitor pick one type of performance.
+       The labels are the visible controls. Tab in, then use the arrow keys. */
+    .filters {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #100e0ff7;
+      border-block: 1px solid var(--rule);
+    }
+    .filter-row, .choices { display: flex; align-items: center; }
+    .filter-row { justify-content: space-between; }
+    .choices { gap: clamp(1.5rem, 3.4vw, 3.6rem); flex-wrap: wrap; }
+    .choices label { position: relative; cursor: pointer; font-size: .98rem; }
+    .choices input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    .choices span { display: block; padding-block: 1.15rem; border-bottom: 2px solid transparent; }
+    .choices input:checked + span { color: var(--accent); border-color: currentColor; }
+    .choices input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .choices label:hover span { color: var(--paper); }
+    .return { color: var(--body); text-decoration: none; font-size: .91rem; }
+    .return span { display: inline-block; margin-left: .4rem; color: var(--accent); }
+
+    /* :has() checks which radio is selected. Hide the rows that don't match.
+       The month headings and jump links also follow the selected filter. */
+    main:has(#recitals:checked) .event:not(.recital),
+    main:has(#chamber:checked) .event:not(.chamber),
+    main:has(#concertos:checked) .event:not(.concerto),
+    main:has(#recitals:checked) .month:not(:has(.recital)),
+    main:has(#chamber:checked) .month:not(:has(.chamber)),
+    main:has(#concertos:checked) .month:not(:has(.concerto)),
+    main:has(#recitals:checked) .months a:not(.recital),
+    main:has(#chamber:checked) .months a:not(.chamber),
+    main:has(#concertos:checked) .months a:not(.concerto) { display: none; }
+
+    /* Give each month a heading and a thin line that fills the remaining space. */
+    .month { scroll-margin-top: 4.4rem; padding-top: 2.6rem; }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      color: var(--accent);
+      font-size: clamp(2.15rem, 3vw, 2.9rem);
+      font-style: italic;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+      margin-bottom: .6rem;
+    }
+    h2::after { content: ""; flex: 1; height: 1px; background: #ff80754a; }
+
+    /* Four columns for the date, program, location and performance type.
+       Multiple works share one program column, so each date stays together. */
+    .event {
+      display: grid;
+      grid-template-columns: 14% 1fr 16% 12%;
+      gap: 2%;
+      align-items: center;
+      padding-block: 1.55rem;
+    }
+    .event + .event { border-top: 1px solid var(--rule); }
+    time { display: flex; align-items: center; gap: .9rem; }
+    time b { font: 2.9rem/1 var(--serif); color: var(--paper); font-variant-numeric: tabular-nums; }
+    time span, .composer {
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+    time span { color: #c5b8b8; }
+    .composer { display: block; color: var(--accent); margin-bottom: .22rem; }
+    .program p { font: 1.4rem/1.34 var(--serif); color: var(--paper); }
+    .program p + p { margin-top: 1.1rem; }
+    .program .pending { color: #c6b8ba; font-style: italic; }
+    .movement { display: block; font: .92rem/1.6 "Segoe UI", Arial, sans-serif; color: var(--body); margin-top: .2rem; }
+    .meta { display: contents; }
+    .location, .kind { font-size: .94rem; display: flex; align-items: center; gap: .5rem; }
+    .location svg { width: 1rem; height: 1.15rem; color: #bca7a7; flex-shrink: 0; }
+    .kind { justify-self: end; }
+    .kind::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); }
+    .chamber .kind::before { background: #eac583; }
+    .concerto .kind::before { background: #c9b8fa; }
+    footer { border-top: 1px solid var(--rule); margin-top: 2.5rem; gap: 1rem; font-size: .9rem; padding-block: 2rem; }
+    footer a { color: var(--accent); }
+    footer a:hover { color: var(--paper); }
+
+    /* On tablets the place and type share a column. */
+    @media (max-width: 1000px) {
+      .event { grid-template-columns: 15% 1fr 9rem; gap: .25rem 3%; }
+      time, .program { grid-row: 1 / 3; }
+      .location, .kind { grid-column: 3; justify-self: start; }
+      .location { align-self: end; }
+      .kind { align-self: start; }
+      time { gap: .55rem; }
+      time b { font-size: 2.4rem; }
+      .program p { font-size: 1.24rem; }
+    }
+    @media (max-width: 800px) {
+      .bar { flex-direction: column; gap: 1rem; padding-block: 1rem; }
+      nav { width: min(100%, 25rem); justify-content: space-between; gap: .4rem; font-size: .86rem; flex-wrap: wrap; }
+      .return { display: none; }
+      .choices { width: 100%; justify-content: space-between; gap: 0 .55rem; }
+      .choices label { font-size: .86rem; }
+      .choices span { padding-block: .9rem; }
+      .months { gap: 0 1rem; }
+      .months a { font-size: .86rem; }
+      .hero img { width: 69%; }
+      .hero::before { background: linear-gradient(90deg, #150e11 0%, #210e14 31%, #260f17ab 60%, #180d1225), linear-gradient(0deg, #18090d99, transparent); }
+    }
+
+    /* On phones the date stays on the left. Everything else stacks on the right. */
+    @media (max-width: 680px) {
+      .hero .wrap { padding-top: 7.3rem; padding-bottom: 1.6rem; }
+      .hero img { width: 100%; object-position: 50% 62%; }
+      .hero::before { background: linear-gradient(0deg, #160e11 0%, #1b0d12d9 36%, #170b1050 92%), linear-gradient(90deg, #23091177, transparent); }
+      .season { font-size: .69rem; }
+      h1 { font-size: 13vw; margin: .72rem 0 1.12rem; }
+      .months { gap: 0 3.4vw; }
+      .months svg { display: none; }
+      .months a { font-size: .81rem; }
+      .month { padding-top: 1.9rem; scroll-margin-top: 3.6rem; }
+      h2 { margin-bottom: .12rem; }
+      .event { grid-template-columns: 3.2rem 1fr; gap: .75rem .85rem; align-items: start; padding-block: 1.3rem; }
+      time { flex-direction: column; gap: .3rem; grid-row: 1 / 3; }
+      time span { font-size: .64rem; }
+      .program { grid-area: 1 / 2; }
+      .program p { font-size: 1.19rem; }
+      .composer { font-size: .65rem; }
+      .movement { font-size: .84rem; }
+      .meta { grid-area: 2 / 2; display: flex; align-items: center; gap: .6rem .95rem; flex-wrap: wrap; }
+      .location, .kind { font-size: .82rem; line-height: 1.35; }
+      .location svg { display: none; }
+      .kind { gap: .35rem; }
+    }
+    @media (max-width: 380px) {
+      .event { grid-template-columns: 2.4rem 1fr; gap: .7rem .8rem; }
+      .choices label { font-size: .79rem; }
+      .months a { font-size: .76rem; }
+    }
+    @media (max-height: 450px) { .filters { position: static; } }
+  </style>
 </head>
-
-<body>
-    <nav>
-        <h1>Chinedu</h1>
-
-        <div>
-            <a href="abli.html">Home</a>
-            <a href="repertoire.html">Repertoire</a>
-            <a href="performances.html">Performances</a>
-            <a href="about.html">About</a>
-        </div>
-    </nav>
-    
-    <section id = "performances">
-    <div class = "osuauditorium"></div>
-    <div class = "blurrybackground">
-     <h1>Upcoming Performances</h1>
-     <table>
-        <tr>
-            <th>Date</th>
-            <th>Location</th>
-            <th>Program</th>
-            <th>Type</th>
-        </tr>
-        
-
-            <tr>
-                <td>02/23/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein" -movt. 1</td>
-                <td>Recitals</td>
-            </tr>
-
-            <tr>
-                <td>02/28/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</td>
-                <td>Recitals</td>
-            </tr>
-
-            <tr>
-                <td>03/07/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</td>
-                <td>Recitals</td>
-            </tr>
-
-            <tr>
-                <td>03/13/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</td>
-                <td>Recitals</td>
-            </tr>
-            <tr>
-                <td>03/14/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</td>
-                <td>Recitals</td>
-            </tr>
-            <tr>
-                <td>03/22/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</td>
-                <td>Recitals</td>
-            </tr>
-            <tr>
-                <td>03/26/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</td>
-                <td>Recitals</td>
-            </tr>
-            <tr>
-                <td>03/27/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</td>
-                <td>Recitals</td>
-            </tr>
-            <tr>
-                <td>03/28/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</td>
-                <td>Recitals</td>
-            </tr>
-            <tr>
-                <td>04/01/2027</td>
-                <td>Columbus, OH</td>
-                <td>BRAHMS Trio No.1 in B Major, Op. 8 -movt. 1</td>
-                <td>Chamber</td>
-            </tr>
-            <tr>
-                <td>04/06/2027</td>
-                <td>Columbus, OH</td>
-                <td>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein" -movt. 3</td>
-                <td>Recitals</td>
-            </tr>
-            <tr>
-                <td>04/25/2027</td>
-                <td>Columbus, OH</td>
-                <td>
-                    <li>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein" -movt. 3</li>
-                </td>
-                <td>Recitals</td>
-            </tr>
-
-            <tr>
-                <td>04/27/2027</td>
-                <td>Columbus, OH</td>
-                <td>BRAHMS Trio No.1 in B Major, Op. 8 -movt. 1</td>
-                <td>Chamber</td>
-            </tr>
-
-            <tr>
-                <td>06/13/2027</td>
-                <td>Maryland</td>
-                <td>
-                    <li>LISZT Ave Maria Die Glocken Von Rom, S.182</li>
-                    <li>MOZART Sonata in D Major, K.284</li>
-                    <li>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</li>
-                </td>
-                <td>Recitals</td>
-            </tr>
-
-        <tr>
-                <td>07/24/2027</td>
-                <td>Maryland</td>
-                <td>
-                    <li>LISZT Ave Maria Die Glocken Von Rom, S.182</li>
-                    <li>MOZART Sonata in D Major, K.284</li>
-                    <li>BEETHOVEN Piano Sonata No. 21 in C Major, Op. 53 "Waldstein"</li>
-                </td>
-                <td>Recitals</td>
-
-        </tr>
-
-        <tr>
-            <td>10/05/2027</td>
-            <td>Columbus, OH</td>
-            <td></td>
-            <td>Recitals</td>
-        </tr>
-        <tr>
-            <td>11/15/2027</td>
-            <td>Columbus, OH</td>
-            <td>MOZART Piano Concerto in C Major, K.503 -movt. 3</td>
-            <td>Concerto</td>
-        </tr>
-        <tr>
-            <td>11/21/2027</td>
-            <td>Columbus, OH</td>
-            <td></td>
-            <td>Chamber</td>
-        </tr>
-        <tr>
-            <td>12/01/2027</td>
-            <td>Columbus, OH</td>
-            <td></td>
-            <td>Recitals</td>
-        </tr>
-        <tr>
-            <td>12/05/2027</td>
-            <td>Columbus, OH</td>
-            <td></td>
-            <td>Chamber</td>
-        </tr>
-        <tr>
-            <td>12/18/2027</td>
-            <td>Columbus, OH</td>
-            <td></td>
-            <td>Recitals</td>
-        </tr>
-        <tr>
-            <td>12/25/2027</td>
-            <td>Maryland</td>
-            <td></td>
-            <td>Recitals</td>
-        </tr>
-        <tr>
-            <td>12/31/2027</td>
-            <td>Maryland</td>
-            <td></td>
-            <td>Recitals</td>
-        </tr>
-     </table>
-     </section>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="abli.html">
+        <svg width="31" height="29" viewBox="0 0 31 29" fill="currentColor" aria-hidden="true">
+          <path d="M0 2h5v15h2v10H0zM8 17h2V2h3v15h2v10H8zM16 17h2V2h5v25h-7zM24 2h7v25h-7z"/>
+        </svg>
+        Chinedu
+      </a>
+      <nav aria-label="Main">
+        <a href="abli.html">Home</a>
+        <a href="repertoire.html">Repertoire</a>
+        <a href="performances.html" aria-current="page">Performances</a>
+        <a href="about.html">About</a>
+      </nav>
     </div>
+  </header>
+
+  <main id="performances">
+    <div class="hero">
+      <img src="websiteimages/auditorium.jpg" alt="" width="2160" height="2880">
+      <div class="wrap">
+        <p class="season">2027 season</p>
+        <h1>Performances</h1>
+        <!-- Each link lists the types of concerts held that month. -->
+        <div class="months" role="navigation" aria-label="Jump to a month">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M7 2v6m10-6v6M3 11h18M7 15h2m2 0h2m2 0h2"/>
+          </svg>
+          <a class="recital" href="#february" aria-label="February">Feb</a>
+          <a class="recital" href="#march" aria-label="March">Mar</a>
+          <a class="chamber recital" href="#april" aria-label="April">Apr</a>
+          <a class="recital" href="#june" aria-label="June">Jun</a>
+          <a class="recital" href="#july" aria-label="July">Jul</a>
+          <a class="recital" href="#october" aria-label="October">Oct</a>
+          <a class="chamber concerto" href="#november" aria-label="November">Nov</a>
+          <a class="chamber recital" href="#december" aria-label="December">Dec</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="wrap filter-row">
+        <div class="choices" role="radiogroup" aria-label="Filter performances">
+          <label><input type="radio" name="type" id="all" checked><span>All dates</span></label>
+          <label><input type="radio" name="type" id="recitals"><span>Recitals</span></label>
+          <label><input type="radio" name="type" id="chamber"><span>Chamber</span></label>
+          <label><input type="radio" name="type" id="concertos"><span>Concertos</span></label>
+        </div>
+        <a class="return" href="#top">Jump to month <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+
+    <!-- Define the location pin once, then reuse it for each performance. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <symbol id="pin" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M17 9c0 5-7 11-7 11S3 14 3 9a7 7 0 1 1 14 0Z"/>
+        <circle cx="10" cy="9" r="2.5"/>
+      </symbol>
+    </svg>
+
+    <!-- To add a date, copy one article into the right month. Update the
+         date, program, location and type. Match its class to the filter
+         (recital, chamber or concerto) and the month link above. -->
+    <div class="wrap">
+      <section class="month" id="february" aria-labelledby="Feb">
+        <h2 id="Feb">February</h2>
+
+        <article class="event recital">
+          <time datetime="2027-02-23" aria-label="Tuesday, February 23, 2027"><b>23</b> <span>Tue</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+              <span class="movement">Movement I</span>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-02-28" aria-label="Sunday, February 28, 2027"><b>28</b> <span>Sun</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="month" id="march" aria-labelledby="Mar">
+        <h2 id="Mar">March</h2>
+
+        <article class="event recital">
+          <time datetime="2027-03-07" aria-label="Sunday, March 7, 2027"><b>07</b> <span>Sun</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-03-13" aria-label="Saturday, March 13, 2027"><b>13</b> <span>Sat</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-03-14" aria-label="Sunday, March 14, 2027"><b>14</b> <span>Sun</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-03-22" aria-label="Monday, March 22, 2027"><b>22</b> <span>Mon</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-03-26" aria-label="Friday, March 26, 2027"><b>26</b> <span>Fri</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-03-27" aria-label="Saturday, March 27, 2027"><b>27</b> <span>Sat</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-03-28" aria-label="Sunday, March 28, 2027"><b>28</b> <span>Sun</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="month" id="april" aria-labelledby="Apr">
+        <h2 id="Apr">April</h2>
+
+        <article class="event chamber">
+          <time datetime="2027-04-01" aria-label="Thursday, April 1, 2027"><b>01</b> <span>Thu</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Brahms</span>
+              Trio No. 1 in B Major, Op. 8
+              <span class="movement">Movement I</span>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Chamber</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-04-06" aria-label="Tuesday, April 6, 2027"><b>06</b> <span>Tue</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+              <span class="movement">Movement III</span>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-04-25" aria-label="Sunday, April 25, 2027"><b>25</b> <span>Sun</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+              <span class="movement">Movement III</span>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event chamber">
+          <time datetime="2027-04-27" aria-label="Tuesday, April 27, 2027"><b>27</b> <span>Tue</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Brahms</span>
+              Trio No. 1 in B Major, Op. 8
+              <span class="movement">Movement I</span>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Chamber</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="month" id="june" aria-labelledby="Jun">
+        <h2 id="Jun">June</h2>
+
+        <article class="event recital">
+          <time datetime="2027-06-13" aria-label="Sunday, June 13, 2027"><b>13</b> <span>Sun</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Liszt</span>
+              <em>Ave Maria – Die Glocken von Rom</em>, S. 182
+            </p>
+            <p>
+              <span class="composer">Mozart</span>
+              Sonata in D Major, K. 284
+            </p>
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Maryland</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="month" id="july" aria-labelledby="Jul">
+        <h2 id="Jul">July</h2>
+
+        <article class="event recital">
+          <time datetime="2027-07-24" aria-label="Saturday, July 24, 2027"><b>24</b> <span>Sat</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Liszt</span>
+              <em>Ave Maria – Die Glocken von Rom</em>, S. 182
+            </p>
+            <p>
+              <span class="composer">Mozart</span>
+              Sonata in D Major, K. 284
+            </p>
+            <p>
+              <span class="composer">Beethoven</span>
+              Piano Sonata No. 21 in C Major, Op. 53 <em>“Waldstein”</em>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Maryland</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="month" id="october" aria-labelledby="Oct">
+        <h2 id="Oct">October</h2>
+
+        <article class="event recital">
+          <time datetime="2027-10-05" aria-label="Tuesday, October 5, 2027"><b>05</b> <span>Tue</span></time>
+          <div class="program">
+            <p class="pending">Program to be announced</p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="month" id="november" aria-labelledby="Nov">
+        <h2 id="Nov">November</h2>
+
+        <article class="event concerto">
+          <time datetime="2027-11-15" aria-label="Monday, November 15, 2027"><b>15</b> <span>Mon</span></time>
+          <div class="program">
+            <p>
+              <span class="composer">Mozart</span>
+              Piano Concerto in C Major, K. 503
+              <span class="movement">Movement III</span>
+            </p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Concerto</span>
+          </div>
+        </article>
+
+        <article class="event chamber">
+          <time datetime="2027-11-21" aria-label="Sunday, November 21, 2027"><b>21</b> <span>Sun</span></time>
+          <div class="program">
+            <p class="pending">Program to be announced</p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Chamber</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="month" id="december" aria-labelledby="Dec">
+        <h2 id="Dec">December</h2>
+
+        <article class="event recital">
+          <time datetime="2027-12-01" aria-label="Wednesday, December 1, 2027"><b>01</b> <span>Wed</span></time>
+          <div class="program">
+            <p class="pending">Program to be announced</p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event chamber">
+          <time datetime="2027-12-05" aria-label="Sunday, December 5, 2027"><b>05</b> <span>Sun</span></time>
+          <div class="program">
+            <p class="pending">Program to be announced</p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Chamber</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-12-18" aria-label="Saturday, December 18, 2027"><b>18</b> <span>Sat</span></time>
+          <div class="program">
+            <p class="pending">Program to be announced</p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Columbus, OH</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-12-25" aria-label="Saturday, December 25, 2027"><b>25</b> <span>Sat</span></time>
+          <div class="program">
+            <p class="pending">Program to be announced</p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Maryland</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+
+        <article class="event recital">
+          <time datetime="2027-12-31" aria-label="Friday, December 31, 2027"><b>31</b> <span>Fri</span></time>
+          <div class="program">
+            <p class="pending">Program to be announced</p>
+          </div>
+          <div class="meta">
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Maryland</span>
+            <span class="kind">Recital</span>
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="repertoire.html">Explore my repertoire →</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
+</html>
